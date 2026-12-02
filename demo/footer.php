@@ -37,7 +37,8 @@ $footer_product_cats = get_terms(array(
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/js/app.js"></script>
+<?php $app_js_version = filemtime(get_template_directory() . '/assets/js/app.js'); ?>
+<script src="<?php echo esc_url(get_template_directory_uri() . '/assets/js/app.js?ver=' . $app_js_version); ?>"></script>
 
 <?php wp_footer(); ?>
 
