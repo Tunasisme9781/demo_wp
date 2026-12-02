@@ -14,27 +14,78 @@
     clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
   }
 
-  // Giỏ hàng: các dòng đã viết sẵn trong gio-hang.html, JS chỉ bật/tắt và cập nhật số
+  function cartItem(id) {
+    var item = cart[id];
+    if (!item) return null;
+    if (typeof item === 'number') return { qty: item, name: 'Sản phẩm #' + id, url: '', image: '' };
+    return {
+      qty: Math.max(1, Math.min(99, parseInt(item.qty, 10) || 1)),
+      name: item.name || ('Sản phẩm #' + id),
+      url: item.url || '',
+      image: item.image || ''
+    };
+  }
+
+  function cartCount() {
+    var count = 0;
+    Object.keys(cart).forEach(function (id) { var item = cartItem(id); if (item) count += item.qty; });
+    return count;
+  }
+
+  // Giỏ hàng WordPress: hiện các sản phẩm đã chọn từ thẻ sản phẩm.
   function render() {
-    var count = 0, total = 0, hasRows = !!document.querySelector('.row');
-    if (hasRows) {
-      document.querySelectorAll('.row').forEach(function (r) {
-        var q = cart[r.dataset.id] || 0;
-        r.hidden = q === 0;
-        if (q) {
-          r.querySelector('.q').value = q;
-          var s = q * Number(r.dataset.price);
-          r.querySelector('.sub').textContent = fmt(s);
-          count += q; total += s;
+    var count = cartCount();
+    var box = document.getElementById('cartItems');
+    if (box) {
+      box.innerHTML = '';
+      Object.keys(cart).forEach(function (id) {
+        var item = cartItem(id);
+        if (!item) return;
+        var row = document.createElement('div');
+        row.className = 'row';
+        row.dataset.id = id;
+        var thumb = document.createElement(item.url ? 'a' : 'span');
+        thumb.className = 'thumb';
+        if (item.url) thumb.href = item.url;
+        if (item.image) {
+          var img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.name;
+          thumb.appendChild(img);
         }
+        var info = document.createElement('div');
+        var title = document.createElement(item.url ? 'a' : 'span');
+        if (item.url) title.href = item.url;
+        title.textContent = item.name;
+        info.appendChild(title);
+        var qty = document.createElement('input');
+        qty.className = 'q';
+        qty.type = 'number';
+        qty.min = '1';
+        qty.max = '99';
+        qty.value = item.qty;
+        var sub = document.createElement('p');
+        sub.className = 'sub';
+        sub.textContent = 'Liên hệ báo giá';
+        var remove = document.createElement('button');
+        remove.className = 'x';
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', 'Xóa ' + item.name);
+        row.appendChild(thumb);
+        row.appendChild(info);
+        row.appendChild(qty);
+        row.appendChild(sub);
+        row.appendChild(remove);
+        box.appendChild(row);
       });
-      document.getElementById('total').textContent = fmt(total);
-      document.getElementById('empty').hidden = count > 0;
-      document.getElementById('cartBox').hidden = count === 0;
-    } else {
-      Object.keys(cart).forEach(function (k) { count += cart[k]; });
+      var empty = document.getElementById('empty');
+      var cartBox = document.getElementById('cartBox');
+      if (empty) empty.hidden = count > 0;
+      if (cartBox) cartBox.hidden = count === 0;
     }
-    document.getElementById('cc').textContent = count;
+    var cc = document.getElementById('cc');
+    if (cc) cc.textContent = count;
   }
 
   // Lọc + tìm kiếm trong danh sách tĩnh cũ
@@ -59,7 +110,13 @@
     if (a) {
       var box = a.closest('.buy');
       var qty = box ? parseInt(box.querySelector('.qty').value, 10) || 1 : 1;
-      cart[a.dataset.id] = Math.min(99, (cart[a.dataset.id] || 0) + qty);
+      var current = cartItem(a.dataset.id);
+      cart[a.dataset.id] = {
+        qty: Math.min(99, (current ? current.qty : 0) + qty),
+        name: a.dataset.name || (current ? current.name : 'Sản phẩm'),
+        url: a.dataset.url || (current ? current.url : ''),
+        image: a.dataset.image || (current ? current.image : '')
+      };
       save(); render(); say('Đã thêm vào giỏ hàng');
       return;
     }
@@ -69,11 +126,15 @@
     if (f) { filter = f.dataset.filter; search.value = ''; apply(); }
   });
 
-  document.querySelectorAll('.row .q').forEach(function (inp) {
-    inp.addEventListener('change', function () {
-      cart[inp.closest('.row').dataset.id] = Math.max(1, Math.min(99, parseInt(inp.value, 10) || 1));
-      save(); render();
-    });
+  document.addEventListener('change', function (e) {
+    var inp = e.target.closest('.row .q');
+    if (!inp) return;
+    var id = inp.closest('.row').dataset.id;
+    var item = cartItem(id);
+    if (!item) return;
+    item.qty = Math.max(1, Math.min(99, parseInt(inp.value, 10) || 1));
+    cart[id] = item;
+    save(); render();
   });
 
   // Trang chi tiết: hiện khối có sẵn theo ?id=
