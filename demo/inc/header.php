@@ -339,11 +339,14 @@
             <ul>
                 <li><a href="<?php echo esc_url(home_url('/')); ?>" class="on">Trang chủ</a></li>
                 <li><a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Sản phẩm</a></li>
-                <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức</a></li>
-            </ul>
+				<li><a href="<?php echo esc_url(get_category_link(24)); ?>">Tin tức</a></li>            </ul>
         </nav>
         <div class="acts">
-            <a class="cart" href="<?php echo esc_url(home_url('/gio-hang/')); ?>">Giỏ hàng<b id="cc">0</b></a
+		<?php
+		$cart_page = get_page_by_path('gio-hang');
+		$cart_url = $cart_page ? get_permalink($cart_page) : get_post_type_archive_link('product');
+		?>
+		<a class="cart" href="<?php echo esc_url($cart_url); ?>">Giỏ hàng<b id="cc">0</b></a>
             ><button class="mb" id="mb" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
                 ☰
             </button>

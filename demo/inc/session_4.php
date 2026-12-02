@@ -5,7 +5,8 @@
                 <h2>Tin tức mới</h2>
                 <p class="sub">Kinh nghiệm đầu tư và vận hành.</p>
             </div>
-            <a class="more" href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Xem tất cả →</a>
+            <a class="more" href="<?php echo esc_url(get_category_link(24)); ?>">Xem tất cả →</a>
+
         </div>
         <div class="grid g3">
         <?php  $args = array(

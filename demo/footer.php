@@ -6,16 +6,26 @@
         </div>
         <div>
             <h3>Sản phẩm</h3>
-            <a href="<?php echo esc_url(home_url('/san-pham/?loai=song-luoi')); ?>">Sông lười</a>
-            <a href="<?php echo esc_url(home_url('/san-pham/?loai=water-house')); ?>">Water house</a>
-            <a href="<?php echo esc_url(home_url('/san-pham/?loai=duong-truot')); ?>">Đường trượt nước</a>
-            <a href="<?php echo esc_url(home_url('/san-pham/?loai=ho-song')); ?>">Hồ tạo sóng</a>
+            <?php
+$footer_product_cats = get_terms(array(
+    'taxonomy' => 'product_category',
+    'hide_empty' => false,
+));
+?>
+<?php if (!is_wp_error($footer_product_cats)) : ?>
+    <?php foreach ($footer_product_cats as $cat) : ?>
+        <?php $cat_url = get_term_link($cat); ?>
+        <?php if (!is_wp_error($cat_url)) : ?>
+            <a href="<?php echo esc_url($cat_url); ?>"><?php echo esc_html($cat->name); ?></a>
+        <?php endif; ?>
+    <?php endforeach; ?>
+<?php endif; ?>
         </div>
         <div>
             <h3>Khám phá</h3>
             <a href="<?php echo esc_url(home_url('/')); ?>">Trang chủ</a>
-            <a href="<?php echo esc_url(home_url('/san-pham/')); ?>">Sản phẩm</a>
-            <a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức</a>
+            <a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Sản phẩm</a>
+<a href="<?php echo esc_url(get_category_link(24)); ?>">Tin tức</a>
         </div>
         <div>
             <h3>Liên hệ</h3>

@@ -8,8 +8,8 @@
                 bảo hành trọn gói.
             </p>
             <div class="cta">
-                <a class="btn" href="<?php echo esc_url(home_url('/san-pham/')); ?>">Khám phá sản phẩm</a
-                ><a class="btn ghost" href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Cẩm nang đầu tư</a>
+                <a class="btn" href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Khám phá sản phẩm</a>
+<a class="btn ghost" href="<?php echo esc_url(get_category_link(24)); ?>">Cẩm nang đầu tư</a>
             </div>
             <div class="stats">
                 <div><b>120+</b><span>Dự án</span></div>

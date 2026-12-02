@@ -1,6 +1,6 @@
 <?php get_header();
 
-die('danh mục tin tức');
+
  ?>
     <body data-page="danh-muc">
         <svg width="0" height="0" style="position: absolute" aria-hidden="true">
