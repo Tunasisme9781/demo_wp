@@ -4,9 +4,6 @@
 <?php
 // Lấy đường dẫn trang tất cả sản phẩm từ WordPress, không viết cứng URL.
 $product_archive_url = get_post_type_archive_link('product');
-if (!$product_archive_url) {
-    $product_archive_url = home_url('/product/');
-}
 
 // Lấy các danh mục sản phẩm để tạo liên kết sang trang theo danh mục.
 $product_cats = get_terms(array(

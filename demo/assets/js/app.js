@@ -37,7 +37,7 @@
     document.getElementById('cc').textContent = count;
   }
 
-  // Lọc + tìm kiếm (danh-muc.html?loai=song-luoi)
+  // Lọc + tìm kiếm trong danh sách tĩnh cũ
   var filter = 'all', search = document.getElementById('search');
   function apply() {
     var q = norm(search.value.trim()), n = 0;
@@ -91,7 +91,7 @@
     e.preventDefault();
     try { localStorage.setItem('aquapark_order', 'AQ-' + String(Date.now()).slice(-6)); } catch (err) {}
     cart = {}; save();
-    location.href = 'thanh-cong.html';
+    if (form.dataset.successUrl) location.href = form.dataset.successUrl;
   });
   var code = document.getElementById('code');
   if (code) { try { code.textContent = localStorage.getItem('aquapark_order') || 'AQ-000000'; } catch (e) {} }

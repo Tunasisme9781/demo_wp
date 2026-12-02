@@ -4,9 +4,6 @@
 <?php
 // Lấy đường dẫn trang tất cả sản phẩm để quay lại danh sách.
 $product_archive_url = get_post_type_archive_link('product');
-if (!$product_archive_url) {
-    $product_archive_url = home_url('/product/');
-}
 ?>
 
 <main>

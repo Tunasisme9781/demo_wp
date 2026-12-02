@@ -8,9 +8,6 @@ $current_term_id = $current_term && isset($current_term->term_id) ? (int) $curre
 
 // Lấy đường dẫn trang tất cả sản phẩm để quay lại danh sách chung.
 $product_archive_url = get_post_type_archive_link('product');
-if (!$product_archive_url) {
-    $product_archive_url = home_url('/product/');
-}
 
 // Lấy các danh mục sản phẩm để tạo liên kết chuyển danh mục.
 $product_cats = get_terms(array(

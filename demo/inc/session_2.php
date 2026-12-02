@@ -1,9 +1,6 @@
 <?php
 // Lấy đường dẫn trang tất cả sản phẩm cho nút xem tất cả.
 $home_product_archive_url = get_post_type_archive_link('product');
-if (!$home_product_archive_url) {
-    $home_product_archive_url = home_url('/product/');
-}
 
 // Trang chủ là khối phụ nên dùng truy vấn phụ để lấy sản phẩm cho thanh trượt.
 $home_product_query = new WP_Query(array(
