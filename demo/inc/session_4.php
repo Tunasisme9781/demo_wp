@@ -28,7 +28,7 @@
 						echo $category->name . ', ';
 					}	
 					?></span>
-					<?php the_post_thumbnail('medium'); ?>
+					<?php the_post_thumbnail('large', array('alt' => get_the_title())); ?>
 					</a>
                 <div class="body">
                     <span class="date"><?php echo get_the_date(); ?></span>
