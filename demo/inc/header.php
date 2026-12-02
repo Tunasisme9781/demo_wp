@@ -338,7 +338,7 @@
         <nav id="nav" aria-label="Menu chính">
             <ul>
                 <li><a href="<?php echo esc_url(home_url('/')); ?>" class="on">Trang chủ</a></li>
-                <li><a href="<?php echo esc_url(home_url('/san-pham/')); ?>">Sản phẩm</a></li>
+                <li><a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Sản phẩm</a></li>
                 <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức</a></li>
             </ul>
         </nav>
