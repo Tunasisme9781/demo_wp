@@ -320,36 +320,39 @@
         </g>
     </defs>
 </svg>
-<div class="top">Miễn phí khảo sát và thiết kế 3D cho dự án mới · Hotline 0900 000 000</div>
-<header>
-    <div class="wrap bar">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="logo"
-            ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-                <circle cx="16" cy="16" r="16" fill="#00c2cb" />
-                <path
-                    d="M5 18c4-6 6 5 11 0s7 5 11-1"
-                    stroke="#fff"
-                    stroke-width="3"
-                    fill="none"
-                    stroke-linecap="round"
-                /></svg
-            >AquaPark</a
-        >
-        <nav id="nav" aria-label="Menu chính">
-            <ul>
-                <li><a href="<?php echo esc_url(home_url('/')); ?>" class="on">Trang chủ</a></li>
-                <li><a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Sản phẩm</a></li>
-				<li><a href="<?php echo esc_url(get_category_link(24)); ?>">Tin tức</a></li>            </ul>
-        </nav>
-        <div class="acts">
-		<?php
-		$cart_page = get_page_by_path('gio-hang');
-		$cart_url = $cart_page ? get_permalink($cart_page) : get_post_type_archive_link('product');
-		?>
-		<a class="cart" href="<?php echo esc_url($cart_url); ?>">Giỏ hàng<b id="cc">0</b></a>
-            ><button class="mb" id="mb" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
-                ☰
-            </button>
+<div class="site-head">
+    <div class="top">Miễn phí khảo sát và thiết kế 3D cho dự án mới · Hotline 0900 000 000</div>
+    <header>
+        <div class="wrap bar">
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="logo"
+                ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="16" cy="16" r="16" fill="#00c2cb" />
+                    <path
+                        d="M5 18c4-6 6 5 11 0s7 5 11-1"
+                        stroke="#fff"
+                        stroke-width="3"
+                        fill="none"
+                        stroke-linecap="round"
+                    /></svg
+                >AquaPark</a
+            >
+            <nav id="nav" aria-label="Menu chính">
+                <ul>
+                    <li><a href="<?php echo esc_url(home_url('/')); ?>" class="on">Trang chủ</a></li>
+                    <li><a href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Sản phẩm</a></li>
+                    <li><a href="<?php echo esc_url(get_category_link(24)); ?>">Tin tức</a></li>
+                </ul>
+            </nav>
+            <div class="acts">
+                <?php
+                $cart_page = get_page_by_path('gio-hang');
+                $cart_url = $cart_page ? get_permalink($cart_page) : get_post_type_archive_link('product');
+                ?>
+                <a class="cart" href="<?php echo esc_url($cart_url); ?>">Giỏ hàng<b id="cc">0</b></a
+                ><button class="mb" id="mb" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+                    ☰
+                </button>
+            </div>
         </div>
-    </div>
-</header>
+    </header>
+</div>

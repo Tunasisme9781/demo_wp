@@ -26,22 +26,20 @@ $product_cat_name = $product_terms && !is_wp_error($product_terms)
         <h3><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a></h3>
 
         <div class="foot">
-		<?php
-         $gia=get_field('gia');
-		 $so_luong = get_field('so_luong');
-		?>
-            <span class="price">
-			<?php
-				if(($gia=="") || $gia==0) { $gia ='Liên hệ'; }
-				
-				if(($so_luong == "") || $so_luong == 0) {$so_luong = 'Hết hàng';}
-				
-			 ?></span>
-			 <div class="product-meta">
-    <span class="price">Giá: <?php echo esc_html($gia); ?></span>
-    <span class="stock">Số lượng: <?php echo esc_html($so_luong); ?></span>
+    <?php
+    $gia = get_field('gia');
+    $so_luong = get_field('so_luong');
+
+    if (($gia == "") || $gia == 0) { $gia = 'Liên hệ'; }
+    if (($so_luong == "") || $so_luong == 0) { $so_luong = 'Hết hàng'; }
+    ?>
+
+    <div class="product-meta">
+        <span class="price">Giá: <?php echo esc_html($gia); ?></span>
+        <span class="stock"><br>Số lượng: <?php echo esc_html($so_luong); ?></span>
+    </div>
+
+    <a href="<?php echo esc_url(get_permalink()); ?>" style="background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none">Xem</a>
 </div>
-            <a href="<?php echo esc_url(get_permalink()); ?>" style="background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none">Xem</a>
-        </div>
     </div>
 </article>

@@ -880,3 +880,675 @@ footer .logo {
         transition: none !important;
     }
 }
+.card .foot{
+  flex-direction:row;
+  flex-wrap:nowrap;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+
+.card .product-meta{
+  min-width:0;
+}
+
+.card .foot > a{
+  margin-left:auto;
+  flex:0 0 auto;
+}
+.site-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.site-head header {
+    position: static;
+}
+
+
+
+/* ==========================================================================
+   Trang Ưu đãi (page-uu-dai.php) — AquaPark Theme
+   Sử dụng biến màu sẵn có: --bg, --sf, --ink, --mu, --ln, --aqua, --blue, --coral, --pink, --sun
+   ========================================================================== */
+
+.ud-page {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* Breadcrumb */
+.ud-page .ud-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--mu);
+  margin-bottom: 20px;
+}
+
+.ud-page .ud-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ud-page .ud-breadcrumb a:hover {
+  color: var(--blue);
+}
+
+/* Hero Promo */
+.ud-page .promo.ud-hero {
+  position: relative;
+  padding: clamp(44px, 6vw, 84px) 0 clamp(40px, 5vw, 72px);
+  background:
+    radial-gradient(640px 360px at 88% 12%, color-mix(in srgb, var(--aqua) 22%, transparent), transparent 70%),
+    radial-gradient(520px 320px at 10% 90%, color-mix(in srgb, var(--sun) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--sf) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--ln);
+}
+
+.ud-page .ud-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+
+.ud-page .ud-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--aqua) 16%, var(--sf));
+  border: 1px solid color-mix(in srgb, var(--aqua) 35%, var(--ln));
+  margin-bottom: 16px;
+}
+
+.ud-page .ud-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.ud-page .ud-hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ud-page .ud-hero-lead {
+  margin: 0 0 24px;
+  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--mu);
+}
+
+/* Thông số nổi bật trong Hero */
+.ud-page .ud-hero-meta {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ud-page .ud-hero-meta li {
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ud-page .ud-meta-label {
+  font-size: 0.78rem;
+  color: var(--mu);
+}
+
+.ud-page .ud-meta-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ud-page .ud-meta-val--coral {
+  color: var(--coral);
+}
+
+/* Nút hành động */
+.ud-page .ud-hero-actions,
+.ud-page .ud-card-actions,
+.ud-page .ud-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.ud-page .btn.ud-btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--aqua));
+  color: var(--sf);
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--blue) 60%, transparent);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ud-page .btn.ud-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.ud-page .btn.ud-btn-ghost,
+.ud-page .btn.ud-btn-outline {
+  background: var(--sf);
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.ud-page .btn.ud-btn-ghost:hover,
+.ud-page .btn.ud-btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--aqua) 8%, var(--sf));
+}
+
+/* Card Voucher bên phải Hero */
+.ud-page .card.ud-voucher {
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  box-shadow: 0 20px 44px -26px color-mix(in srgb, var(--blue) 35%, transparent);
+}
+
+.ud-page .thumb.ud-voucher-thumb {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--aqua) 60%, var(--sun) 100%);
+}
+
+.ud-page .ud-voucher-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ud-page .ud-voucher-art {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--sf);
+  background:
+    radial-gradient(240px 240px at 95% 10%, color-mix(in srgb, var(--sun) 55%, transparent), transparent 65%),
+    radial-gradient(220px 220px at 85% 95%, color-mix(in srgb, var(--pink) 42%, transparent), transparent 65%),
+    linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+}
+
+.ud-page .ud-voucher-season {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+}
+
+.ud-page .ud-voucher-percent {
+  font-size: clamp(3rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 8px 0 6px;
+  letter-spacing: -0.04em;
+}
+
+.ud-page .ud-voucher-deadline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.ud-page .ud-badge-discount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sf);
+  background: linear-gradient(135deg, var(--coral), var(--pink));
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--coral) 75%, transparent);
+}
+
+.ud-page .ud-voucher-body {
+  padding: 16px 6px 6px;
+}
+
+.ud-page .ud-voucher-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mu);
+  margin-bottom: 10px;
+}
+
+.ud-page .ud-deadline-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sun) 32%, var(--sf));
+}
+
+.ud-page .ud-applicable-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ud-page .ud-applicable-list li {
+  position: relative;
+  padding: 10px 12px 10px 30px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+}
+
+.ud-page .ud-applicable-list li::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--aqua);
+}
+
+/* Khoảng cách & tiêu đề các Section */
+.ud-page .ud-section {
+  padding: clamp(36px, 5vw, 68px) 0;
+}
+
+.ud-page .ud-section--products {
+  background: var(--sf);
+  border-top: 1px solid var(--ln);
+  border-bottom: 1px solid var(--ln);
+}
+
+.ud-page .ud-section-head {
+  margin-bottom: 24px;
+}
+
+.ud-page .ud-section-head .h2 {
+  margin: 0 0 8px;
+}
+
+.ud-page .ud-section-head .sub {
+  margin: 0;
+  max-width: 66ch;
+}
+
+.ud-page .ud-section-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Nội dung từ wp-admin */
+.ud-page .card.ud-cms-card {
+  padding: clamp(22px, 3.2vw, 36px);
+  border-radius: 20px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+}
+
+.ud-page .ud-cms-content {
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.ud-page .ud-cms-content > *:first-child {
+  margin-top: 0;
+}
+
+.ud-page .ud-cms-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.ud-page .ud-cms-content p,
+.ud-page .ud-cms-content ul,
+.ud-page .ud-cms-content ol {
+  margin: 0 0 14px;
+}
+
+.ud-page .ud-cms-content a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Chip danh mục sản phẩm */
+.ud-page .ud-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.ud-page .ud-term-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.ud-page .ud-term-chip:hover {
+  border-color: var(--aqua);
+  color: var(--blue);
+  background: color-mix(in srgb, var(--aqua) 12%, var(--sf));
+}
+
+/* Lưới sản phẩm & trạng thái trống */
+.ud-page .grid.ud-products-grid {
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.ud-page .card.ud-empty-card {
+  padding: 28px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px dashed var(--ln);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Điều kiện áp dụng & Cách nhận ưu đãi */
+.ud-page .grid.ud-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.8vw, 28px);
+  align-items: stretch;
+}
+
+.ud-page .card.ud-info-card {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 20px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  display: flex;
+  flex-direction: column;
+}
+
+.ud-page .ud-card-tag {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.ud-page .ud-card-tag--aqua {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--aqua) 18%, var(--sf));
+}
+
+.ud-page .ud-card-tag--coral {
+  color: var(--coral);
+  background: color-mix(in srgb, var(--coral) 14%, var(--sf));
+}
+
+.ud-page .ud-info-card .h2 {
+  margin: 0 0 6px;
+}
+
+.ud-page .ud-info-card .sub {
+  margin: 0 0 22px;
+}
+
+/* Danh sách điều kiện */
+.ud-page .ud-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ud-page .ud-checklist li {
+  position: relative;
+  padding: 12px 14px 12px 40px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.ud-page .ud-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--sf);
+  background: var(--aqua);
+}
+
+/* Các bước nhận ưu đãi */
+.ud-page .ud-steps {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.ud-page .ud-steps li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+}
+
+.ud-page .ud-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--sf);
+  background: linear-gradient(135deg, var(--blue), var(--aqua));
+}
+
+.ud-page .ud-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.ud-page .ud-steps p {
+  margin: 0;
+  color: var(--mu);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.ud-page .ud-info-card .ud-card-actions {
+  margin-top: auto;
+}
+
+/* CTA Banner cuối trang */
+.ud-page .promo.ud-cta-banner {
+  border-radius: 24px;
+  padding: clamp(26px, 4vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--sf);
+  background:
+    radial-gradient(420px 260px at 100% 0%, color-mix(in srgb, var(--pink) 36%, transparent), transparent 65%),
+    linear-gradient(135deg, var(--blue) 0%, var(--aqua) 100%);
+}
+
+.ud-page .ud-eyebrow--light {
+  color: var(--sf);
+  background: color-mix(in srgb, var(--sf) 16%, transparent);
+  border-color: color-mix(in srgb, var(--sf) 32%, transparent);
+}
+
+.ud-page .ud-eyebrow--light::before {
+  background: var(--sun);
+}
+
+.ud-page .ud-cta-title {
+  margin: 0 0 8px;
+  color: var(--sf);
+}
+
+.ud-page .ud-cta-sub {
+  margin: 0;
+  max-width: 56ch;
+  color: color-mix(in srgb, var(--sf) 88%, transparent);
+}
+
+.ud-page .btn.ud-btn-sun {
+  background: var(--sun);
+  color: var(--ink);
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ud-page .btn.ud-btn-sun:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.ud-page .btn.ud-btn-ghost-light {
+  background: transparent;
+  color: var(--sf);
+  border: 1px solid color-mix(in srgb, var(--sf) 55%, transparent);
+  transition: background 0.2s ease;
+}
+
+.ud-page .btn.ud-btn-ghost-light:hover {
+  background: color-mix(in srgb, var(--sf) 14%, transparent);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .ud-page .ud-hero-grid,
+  .ud-page .grid.ud-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ud-page .ud-hero-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ud-page .ud-hero-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .ud-page .ud-hero-actions .btn,
+  .ud-page .ud-card-actions .btn,
+  .ud-page .ud-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(11,31,75,.72), rgba(20,115,230,.45));
+    z-index: 0;
+}
+
+.hero .hg {
+    position: relative;
+    z-index: 1;
+}

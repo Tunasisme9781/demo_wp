@@ -1,4 +1,7 @@
 <div class="hero">
+<video class="hero-video" autoplay muted loop playsinline poster="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero.jpg'); ?>">
+        <source src="<?php echo esc_url(get_template_directory_uri() . '/assets/videos/hero.mp4'); ?>" type="video/mp4">
+    </video>
     <div class="wrap hg">
         <div>
             <span class="pill">Thiết bị công viên nước chính hãng</span>
@@ -18,18 +21,11 @@
             </div>
         </div>
         <div class="heroart">
-            <div class="thumb">
-                <svg
-                    viewBox="0 0 300 200"
-                    preserveAspectRatio="xMidYMid slice"
-                    role="img"
-                    aria-label="Đường trượt nước"
-                >
-                    <use href="#p5" />
-                </svg>
-            </div>
-            <span class="chip c1">★ 4,9/5 từ chủ đầu tư</span><span class="chip c2">Giao lắp toàn quốc</span>
-        </div>
+    <div class="thumb">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero.jpg'); ?>" alt="Đường trượt nước">
+    </div>
+    <span class="chip c1">★ 4,9/5 từ chủ đầu tư</span><span class="chip c2">Giao lắp toàn quốc</span>
+</div>
     </div>
     <svg class="wv" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 30c150-40 300 40 450 0s300 40 450 0 200 20 300 0v30H0z" />

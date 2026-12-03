@@ -5,8 +5,11 @@
                 <h2>Ưu đãi mùa hè 2026</h2>
                 <p>Giảm 10% cho đường trượt đua nhiều làn và trạm châm hóa chất tự động. Áp dụng đến hết 31/12/2026.</p>
             </div>
-            <a class="btn" href="<?php echo esc_url(get_post_type_archive_link('product')); ?>">Xem ưu đãi</a>
-        </div>
+            <?php
+			$uu_dai_page = get_page_by_path('uu-dai');
+			$uu_dai_url = $uu_dai_page ? get_permalink($uu_dai_page) : home_url('/uu-dai/');
+			?>
+<a class="btn" href="<?php echo esc_url(home_url('/uu-dai')); ?>">Xem ưu đãi</a>        </div>
     </div>
 </section>
 <section class="alt">
