@@ -11,8 +11,6 @@ $product_terms = get_the_terms(get_the_ID(), 'product_category');
 $product_cat_name = $product_terms && !is_wp_error($product_terms)
     ? implode(', ', wp_list_pluck($product_terms, 'name'))
     : 'Sản phẩm';
-$product_url = get_permalink();
-$product_image_url = get_the_post_thumbnail_url(get_the_ID(), 'medium');
 ?>
 <article class="card">
     <a class="thumb" href="<?php echo esc_url(get_permalink()); ?>" style="display:block;aspect-ratio:3/2;overflow:hidden">
@@ -28,11 +26,22 @@ $product_image_url = get_the_post_thumbnail_url(get_the_ID(), 'medium');
         <h3><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a></h3>
 
         <div class="foot">
-            <span class="price">Liên hệ báo giá</span>
-            <span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-                <button class="add" type="button" data-id="<?php echo esc_attr(get_the_ID()); ?>" data-name="<?php echo esc_attr(get_the_title()); ?>" data-url="<?php echo esc_url($product_url); ?>" data-image="<?php echo esc_url($product_image_url); ?>" style="background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer">Thêm vào giỏ</button>
-                <a href="<?php echo esc_url($product_url); ?>" style="background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none">Xem</a>
-            </span>
+		<?php
+         $gia=get_field('gia');
+		 $so_luong = get_field('so_luong');
+		?>
+            <span class="price">
+			<?php
+				if(($gia=="") || $gia==0) { $gia ='Liên hệ'; }
+				
+				if(($so_luong == "") || $so_luong == 0) {$so_luong = 'Hết hàng';}
+				
+			 ?></span>
+			 <div class="product-meta">
+    <span class="price">Giá: <?php echo esc_html($gia); ?></span>
+    <span class="stock">Số lượng: <?php echo esc_html($so_luong); ?></span>
+</div>
+            <a href="<?php echo esc_url(get_permalink()); ?>" style="background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none">Xem</a>
         </div>
     </div>
 </article>
