@@ -1535,8 +1535,8 @@ footer .logo {
     color: #fff;
 }
 
+.hero .hero-poster,
 .hero .hero-video {
- {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1546,7 +1546,9 @@ footer .logo {
     pointer-events: none;
 }
 
-
+.hero .hero-poster {
+    z-index: 0;
+}
 
 .hero .hero-video {
     z-index: 1;
